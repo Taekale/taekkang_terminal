@@ -23,9 +23,13 @@ russh-keys = "0.45"
 # local encrypted keystore
 keyring = "3"
 aes-gcm = "0.10"
-# telemetry / errors
+# telemetry / errors / logging
 thiserror = "1"
 tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
+dirs = "5"
+time = { version = "0.3", features = ["formatting", "macros"] }
 
 [features]
 default = ["custom-protocol"]

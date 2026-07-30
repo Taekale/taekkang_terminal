@@ -6,7 +6,7 @@
 
 `SSH` · `SFTP` · `Live GPU telemetry` · `Xid / NVRM detection` · Matte-black, mint-accented, zero clutter
 
-[Quick start](#quick-start) · [What's free vs Pro](#whats-free-vs-pro) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](#contributing)
+[Quick start](#quick-start) · [What's free vs Pro](#whats-free-vs-pro) · [Architecture](docs/ARCHITECTURE.md) · [Debugging](docs/DEBUGGING.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](#contributing)
 
 </div>
 
