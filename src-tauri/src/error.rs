@@ -135,6 +135,24 @@ fn known_hint(module: &str, lower: &str) -> Option<String> {
             if lower.contains("host key") || lower.contains("known_hosts") {
                 return h("host key changed or unknown — verify the fingerprint before trusting it");
             }
+            if lower.contains("channel") && (lower.contains("eof") || lower.contains("closed")) {
+                return h("the remote shell closed unexpectedly — the server may have terminated the session or the process exited");
+            }
+            if lower.contains("subsystem") {
+                return h("the SFTP subsystem is not available — check that the server's sshd_config has 'Subsystem sftp' configured");
+            }
+            if lower.contains("disconnect") {
+                return h("the server forcibly disconnected — check server logs, session limits, or idle timeout settings");
+            }
+            if lower.contains("passphrase") || (lower.contains("key") && lower.contains("encrypt")) {
+                return h("the SSH key is encrypted with a passphrase — supply the passphrase or use an unencrypted key for now");
+            }
+            if lower.contains("no route") || lower.contains("network unreachable") {
+                return h("no network route to the host — check your network connection, VPN, and that the address is correct");
+            }
+            if lower.contains("resolve") || lower.contains("dns") || lower.contains("no such host") {
+                return h("hostname could not be resolved — check the address for typos or DNS configuration");
+            }
         }
         "telemetry" => {
             if lower.contains("not found") || lower.contains("no such file") {

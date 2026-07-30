@@ -39,3 +39,12 @@ body {
 .status-connected { color: var(--mint); }
 .status-error     { color: var(--danger); }
 .status-idle      { color: var(--text-dim); }
+
+/* ---- xterm integration ---- */
+.xterm, .xterm-viewport, .xterm-screen { background-color: transparent !important; }
+/* thin dark scrollbar instead of the default white one */
+.xterm-viewport { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.xterm-viewport::-webkit-scrollbar { width: 10px; }
+.xterm-viewport::-webkit-scrollbar-track { background: transparent; }
+.xterm-viewport::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; }
+.xterm-viewport::-webkit-scrollbar-thumb:hover { background: #3a3a42; }

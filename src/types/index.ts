@@ -2,17 +2,16 @@
 // Keep these in sync; they are the FE side of the IPC contract
 // (see docs/OSS_CORE_SPEC.md#ipc-command-surface).
 
-export type AuthMethod =
-  | { kind: "password" }
-  | { kind: "key"; keyRef: string };
+export type AuthKind = "password" | "key";
 
 export interface Host {
-  id: string;
+  id: string; // empty on create; backend assigns
   label: string;
   address: string;
   port: number;
   user: string;
-  auth: AuthMethod;
+  authKind: AuthKind;
+  keyRef?: string;
 }
 
 export type SessionStatus = "disconnected" | "connecting" | "connected" | "error";

@@ -23,6 +23,8 @@ russh-keys = "0.45"
 # local encrypted keystore
 keyring = "3"
 aes-gcm = "0.10"
+# handler trait impl
+async-trait = "0.1"
 # telemetry / errors / logging
 thiserror = "1"
 tracing = "0.1"

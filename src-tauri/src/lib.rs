@@ -15,6 +15,8 @@ pub fn run() {
 
     let result = std::panic::catch_unwind(|| {
         tauri::Builder::default()
+            .manage(commands::HostStore::default())
+            .manage(ssh::SessionRegistry::default())
             .invoke_handler(tauri::generate_handler![
                 commands::host_list,
                 commands::host_upsert,

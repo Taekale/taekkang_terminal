@@ -9,9 +9,11 @@ pub mod xid;
 use serde::Serialize;
 
 #[derive(Serialize, Clone)]
+#[serde(rename_all = "camelCase")]
 pub struct GpuProcess { pub pid: u32, pub name: String, pub used_mem_mb: u64 }
 
 #[derive(Serialize, Clone)]
+#[serde(rename_all = "camelCase")]
 pub struct GpuSample {
     pub index: u32,
     pub name: String,
