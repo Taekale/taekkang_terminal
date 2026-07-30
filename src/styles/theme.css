@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- TAEKKANG design tokens ----
+   Matte black canvas, one mint action color, purple for AI/security.
+   Restraint is the point: no chrome, no gradients-for-decoration. */
+:root {
+  --bg: #121214;
+  --surface: #18181c;
+  --surface-hi: #1f1f25;
+  --border: #2a2a31;
+  --text: #e6e6ea;
+  --text-dim: #8a8a94;
+  --mint: #00ffcc;
+  --purple: #7b2cbf;
+  --danger: #ff4d5e;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "SF Pro Display", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus is always visible — accessibility floor. */
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+/* Respect reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* status dots */
+.status-connected { color: var(--mint); }
+.status-error     { color: var(--danger); }
+.status-idle      { color: var(--text-dim); }
